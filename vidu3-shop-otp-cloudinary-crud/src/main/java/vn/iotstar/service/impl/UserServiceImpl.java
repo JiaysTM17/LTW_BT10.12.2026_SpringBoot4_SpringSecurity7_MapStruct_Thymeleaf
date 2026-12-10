@@ -73,6 +73,8 @@ public class UserServiceImpl implements UserService {
     public UserDTO update(Long id, UserDTO dto) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("User không tồn tại"));
+        if (!user.getUsername().equals(dto.getUsername()) && userRepository.existsByUsername(dto.getUsername()))
+            throw new IllegalArgumentException("Username đã tồn tại");
         if (!user.getEmail().equals(dto.getEmail()) && userRepository.existsByEmail(dto.getEmail()))
             throw new IllegalArgumentException("Email đã tồn tại");
 

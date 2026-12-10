@@ -15,6 +15,7 @@
                     <p th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
                 </div>
                 <input type="hidden" th:field="*{id}">
+                <input type="hidden" th:field="*{imageUrl}">
 
                 <div>
                     <label for="name">Tên sản phẩm</label>
@@ -38,8 +39,8 @@
                     <input id="image" type="file" name="image" accept="image/*">
                 </div>
 
-                <div th:if="${productDTO.imageUrl != null}">
-                    <img th:src="${#strings.substringBefore(productDTO.imageUrl, '|')}" class="preview">
+                <div th:if="${productDTO.imageUrl != null and !#strings.isEmpty(productDTO.imageUrl)}">
+                    <img th:src="${#strings.contains(productDTO.imageUrl, '|') ? #strings.substringBefore(productDTO.imageUrl, '|') : productDTO.imageUrl}" class="preview">
                 </div>
 
                 <div>

@@ -122,9 +122,21 @@ LTW_BT10.12.2026_SpringBoot4_SpringSecurity7_MapStruct_Thymeleaf/
 
 ---
 
+## 🌐 Bảng Route & Phân Quyền (Ví Dụ 3)
+
+| Route | Phương thức | Quyền truy cập | Chức năng |
+| :--- | :--- | :--- | :--- |
+| `/` | `GET` | Công khai (`permitAll`) | Dashboard thống kê `Total Users`, `Total Products` |
+| `/login`, `/register`, `/verify-otp`, `/resend-register-otp` | `GET`, `POST` | Công khai (`permitAll`) | Đăng nhập, đăng ký & xác thực OTP qua email |
+| `/forgot-password`, `/reset-password` | `GET`, `POST` | Công khai (`permitAll`) | Quên mật khẩu & đặt lại mật khẩu bằng OTP |
+| `/products`, `/products/create`, `/products/edit/{id}`, `/products/delete/{id}` | `GET`, `POST` | Đã đăng nhập (`authenticated`) | CRUD + tìm kiếm + phân trang sản phẩm, upload/xóa ảnh Cloudinary |
+| `/users`, `/users/create`, `/users/edit/{id}`, `/users/delete/{id}` | `GET`, `POST` | Chỉ `ROLE_ADMIN` | CRUD + tìm kiếm + phân trang user, đếm số sản phẩm theo từng user |
+
+---
+
 ## ✅ Kết Quả Kiểm Thử (Verified)
 
-Cả 3 project đã được biên dịch và chạy kiểm thử tích hợp (`SpringBootTest` + `H2` test profile) với JDK 21:
-- `vidu1-login-basic`: `Tests run: 1, Failures: 0, Errors: 0` — **BUILD SUCCESS**
-- `vidu2-custom-login-dialect`: `Tests run: 1, Failures: 0, Errors: 0` — **BUILD SUCCESS**
-- `vidu3-shop-otp-cloudinary-crud`: `Tests run: 1, Failures: 0, Errors: 0` — **BUILD SUCCESS**
+Cả 3 project đã được biên dịch và chạy kiểm thử tích hợp (`SpringBootTest` + `MockMvc` + `H2` test profile) với JDK 21:
+- `vidu1-login-basic`: **BUILD SUCCESS** (Context load, Admin seed, MapStruct, Login bằng Email & hiển thị `header.html`)
+- `vidu2-custom-login-dialect`: **BUILD SUCCESS** (Custom Login bằng Username hoặc Email, `CustomUserDetails`, Avatar/FullName/Role tại `header.html`, Thymeleaf Layout Dialect)
+- `vidu3-shop-otp-cloudinary-crud`: **BUILD SUCCESS** (Register + OTP, CRUD User & Product, phân quyền `ADMIN`/`USER`, đếm User/Product, `MockMvc` SSR views)

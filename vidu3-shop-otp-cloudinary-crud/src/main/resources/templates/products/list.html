@@ -29,10 +29,10 @@
             <tr th:each="p : ${products.content}">
                 <td th:text="${p.id}"></td>
                 <td>
-                    <img th:if="${p.imageUrl != null}"
-                         th:src="${#strings.substringBefore(p.imageUrl, '|')}"
+                    <img th:if="${p.imageUrl != null and !#strings.isEmpty(p.imageUrl)}"
+                         th:src="${#strings.contains(p.imageUrl, '|') ? #strings.substringBefore(p.imageUrl, '|') : p.imageUrl}"
                          class="thumb">
-                    <span th:unless="${p.imageUrl != null}">No image</span>
+                    <span th:unless="${p.imageUrl != null and !#strings.isEmpty(p.imageUrl)}">No image</span>
                 </td>
                 <td th:text="${p.name}"></td>
                 <td th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 2, 'POINT')}"></td>
