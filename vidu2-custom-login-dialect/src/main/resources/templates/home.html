@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Trang chủ</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <h1>Trang chủ UTEShop</h1>
+    <p>
+        Xin chào <strong th:text="${#authentication.principal.fullName}">User</strong>
+    </p>
+    <p>Bạn đã đăng nhập bằng <strong>CustomUserDetails</strong> (hỗ trợ cả Username hoặc Email) và giao diện sử dụng <strong>Thymeleaf Layout Dialect</strong>.</p>
+</main>
+</body>
+</html>
