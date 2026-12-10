@@ -1,4 +1,4 @@
-# 🔐 Bài Tập Lập Trình Web (10/12/2026) — Spring Boot 4.1.1 & Spring Security 7
+# Bài Tập Lập Trình Web (10/12/2026) — Spring Boot 4.1.1 & Spring Security 7
 
 > **Môn học:** Lập Trình Web (`WEBPR330479`) — Khoa CNTT, Trường ĐH Sư Phạm Kỹ Thuật TP.HCM (HCMUTE)  
 > **Giảng viên hướng dẫn:** ThS. Nguyễn Hữu Trung  
@@ -6,7 +6,7 @@
 
 ---
 
-## 📌 Tổng Quan & Lý Do Tách Project
+## Tổng Quan & Lý Do Tách Project
 
 Theo yêu cầu đề bài gồm **3 bài ví dụ độc lập** với cấu trúc bảng (`User`, `Role`, `OtpToken`, `Product`), cơ chế xác thực và template engine khác nhau (không dùng chung schema), repository được tổ chức thành **3 Maven project tách biệt** để đảm bảo tính độc lập, chuẩn hóa và dễ chạy kiểm thử từng bài:
 
@@ -18,7 +18,7 @@ Theo yêu cầu đề bài gồm **3 bài ví dụ độc lập** với cấu tr
 
 ---
 
-## 🏗️ Kiến Trúc Tổng Quát (Ví Dụ 3)
+## Kiến Trúc Tổng Quát (Ví Dụ 3)
 
 ```mermaid
 flowchart TD
@@ -42,7 +42,7 @@ flowchart TD
 
 ---
 
-## ⚙️ Hướng Dẫn Cấu Hình Môi Trường & Chạy Project
+## Hướng Dẫn Cấu Hình Môi Trường & Chạy Project
 
 ### 1. Yêu cầu hệ thống
 - **JDK:** Java 21 (khuyến nghị JDK 21 LTS; lưu ý Lombok chưa tương thích hoàn toàn AST của JDK 27+)
@@ -89,7 +89,7 @@ mvn spring-boot:run
 
 ---
 
-## 🔑 Tài Khoản Khởi Tạo Mặc Định
+## Tài Khoản Khởi Tạo Mặc Định
 
 | Project | Tài khoản Seed sẵn | Mật khẩu | Vai trò | Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
@@ -99,7 +99,7 @@ mvn spring-boot:run
 
 ---
 
-## 📂 Cấu Trúc Thư Mục Repository
+## Cấu Trúc Thư Mục Repository
 
 ```text
 LTW_BT10.12.2026_SpringBoot4_SpringSecurity7_MapStruct_Thymeleaf/
@@ -122,7 +122,7 @@ LTW_BT10.12.2026_SpringBoot4_SpringSecurity7_MapStruct_Thymeleaf/
 
 ---
 
-## 🌐 Bảng Route & Phân Quyền (Ví Dụ 3)
+## Bảng Route & Phân Quyền (Ví Dụ 3)
 
 | Route | Phương thức | Quyền truy cập | Chức năng |
 | :--- | :--- | :--- | :--- |
@@ -134,7 +134,7 @@ LTW_BT10.12.2026_SpringBoot4_SpringSecurity7_MapStruct_Thymeleaf/
 
 ---
 
-## ✅ Kết Quả Kiểm Thử (Verified)
+## Kết Quả Kiểm Thử (Verified)
 
 Cả 3 project đã được biên dịch và chạy kiểm thử tích hợp (`SpringBootTest` + `MockMvc` + `H2` test profile) với JDK 21:
 - `vidu1-login-basic`: **BUILD SUCCESS** (Context load, Admin seed, MapStruct, Login bằng Email & hiển thị `header.html`)
